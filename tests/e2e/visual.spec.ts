@@ -3,6 +3,7 @@ import { expect, test } from "@playwright/test";
 import { open, state } from "./helpers.ts";
 
 test("mid-run glow, finished run, comparison", async ({ page }) => {
+  test.skip(process.platform !== "darwin", "Baselines are macOS renders: Linux CI substitutes other system fonts and draws WebGL with software GL, so a few percent of the pixels differ. Run this spec locally on macOS.");
   await open(page, "/?tpl=1&t=1500");
   await expect.poll(async () => (await state(page)).run?.status).toBe("succeeded");
   await page.waitForTimeout(1200);

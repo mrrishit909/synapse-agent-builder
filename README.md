@@ -129,6 +129,8 @@ flowchart LR
 | API (16 tests, every body validated against the published OpenAPI 3.1) | authz matrix; versioning; run, steps pagination, replay `identical: true`; **no CRM key, raw e-mail address or card digits in any stored row or response**; failure injection over HTTP; tenant escape (Globex gets 404 on Acme's workflow, run and replay; RLS blocks WHERE-less reads and cross-tenant inserts); gate refuses publishing v2 with 409; endpoint needs its key and redacts PII; idempotency replay and 409; audit chain valid; WebSocket stream in order; trace id propagation; 429 with headers |
 | Playwright (7 journeys) | the section 17 walk from an empty canvas to a published endpoint with deep-link restore; reduced motion; keyboard only; provider outage and router recovery; rate-limit storm; 2,000-node / 5,000-edge stress; visual baselines of three motion states (mid-run glow at 1.5 s, the finished trace, the comparison) |
 
+The visual baselines are macOS renders, so `tests/e2e/visual.spec.ts` runs on macOS only and skips on Linux CI, where other system fonts and software WebGL change a few percent of the pixels.
+
 ## Performance and observability
 
 - **Real GPU** (Chrome on Apple silicon, headless with Metal, measured during the recording): 60 FPS, p95 frame 16.8 ms, 3 draw calls.
